@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta</title>
+    <link rel="stylesheet" href="estilos/londres.css">
+    <script>
+
+        function mostrarMensaje(texto, color) {
+            let zona = document.getElementById("mensaje");
+
+            zona.innerHTML = texto;
+            zona.style.color = "white";
+
+            if (color == "red") {
+                zona.style.backgroundColor = "#d9534f";
+            }
+
+            if (color == "green") {
+                zona.style.backgroundColor = "#5cb85c";
+            }
+        }
+
+        function validarFormulario() {
+
+            let nombre = document.formulario.nombre.value;
+            let apellido1 = document.formulario.apellido1.value;
+            let fecha = document.formulario.fecha.value;
+            let correo = document.formulario.correo.value;
+            let password = document.formulario.password.value;
+            let password2 = document.formulario.password2.value;
+
+            if (nombre == "") {
+                mostrarMensaje("Debe introducir el nombre", "red");
+                return;
+            }
+
+            if (apellido1 == "") {
+                mostrarMensaje("Debe introducir el primer apellido", "red");
+                return;
+            }
+
+            if (fecha == "") {
+                mostrarMensaje("Debe introducir la fecha de nacimiento", "red");
+                return;
+            }
+
+            if (correo == "") {
+                mostrarMensaje("Debe introducir el correo", "red");
+                return;
+            }
+
+            if (password == "") {
+                mostrarMensaje("Debe introducir la contraseña", "red");
+                return;
+            }
+
+            if (password2 == "") {
+                mostrarMensaje("Debe repetir la contraseña", "red");
+                return;
+            }
+
+            if (password != password2) {
+                mostrarMensaje("Las contraseñas no coinciden", "red");
+                return;
+            }
+
+            if (password.length < 8) {
+                mostrarMensaje("La contraseña debe tener al menos 8 caracteres", "red");
+                return;
+            }
+
+            let arroba = correo.indexOf("@");
+            let punto = correo.indexOf(".");
+
+            if (arroba == -1 || punto == -1) {
+                mostrarMensaje("El correo electrónico introducido no es válido", "red");
+                return;
+            }
+
+            let hoy = new Date();
+            let fechaNacimiento = new Date(fecha);
+
+            if (fechaNacimiento > hoy) {
+                mostrarMensaje("La fecha de nacimiento no puede ser futura", "red");
+                return;
+            }
+
+            let edad = hoy.getFullYear() - fechaNacimiento.getFullYear();
+
+            if (edad < 18) {
+                mostrarMensaje("Debes ser mayor de edad para crear una cuenta", "red");
+                return;
+            }
+
+            mostrarMensaje("Se ha creado correctamente la cuenta de " + nombre + " " + apellido1, "green");
+        }
+
+    </script>
+</head>
+
+<body>
+
+    <div class="centro">
+
+        <header>
+            <h1>Formulario para crear su cuenta</h1>
+        </header>
+
+        <p id="mensaje"></p>
+
+        <form name="formulario">
+
+            <p>
+                <label>Nombre:</label>
+                <input type="text" name="nombre">
+            </p>
+
+            <p>
+                <label>Apellido 1:</label>
+                <input type="text" name="apellido1">
+            </p>
+
+            <p>
+                <label>Apellido 2:</label>
+                <input type="text" name="apellido2">
+            </p>
+
+            <p>
+                <label>Fecha de nacimiento:</label>
+                <input type="date" name="fecha">
+            </p>
+
+            <p>
+                <label>Correo electrónico:</label>
+                <input type="text" name="correo">
+            </p>
+
+            <p>
+                <label>Contraseña:</label>
+                <input type="password" name="password">
+            </p>
+
+            <p>
+                <label>Repetir contraseña:</label>
+                <input type="password" name="password2">
+            </p>
+
+            <p>
+                <button type="button" onclick="validarFormulario()">Crear cuenta</button>
+            </p>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
